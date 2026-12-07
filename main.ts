@@ -9,6 +9,9 @@ if (line.length < 1 || line.length > 200 || line.includes("\n")) {
 if (Buffer.byteLength(line, "utf8") > 120) {
   throw new Error("entry line must be at most 120 bytes");
 }
+if (!line.endsWith(".") || !line.includes("metres")) {
+  throw new Error("entry line must end with a period and mention metres");
+}
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", line);
